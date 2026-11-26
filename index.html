@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>เช็คการเข้าแถว ขาด ลา มาสาย</title>
+<title>เช็คการเข้าแถว (เบต้า)</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -283,6 +283,40 @@
     --ink:#4b8a5c;--soft:#9dc7a8;--line:#e9f4ec;--tint:#f5fbf6;--face:#5f7f68;
   }
   /* ธีมสไตล์ P5: แดง-ดำ-ขาว เงาแข็งเหลี่ยมๆ */
+  /* ธีมพิกเซลหวาน: ชมพู-ฟ้า-ม่วงพาสเทล ขอบเหลี่ยมเงาแข็งแบบเกมเก่า */
+  html[data-theme="pixel"]{
+    --sky1:#ffe6f6;--sky2:#fff4fb;
+    --blue:#f09ad8;--blue-d:#c95fb0;--blue-l:#fbd9f0;--text:#c95fb0;
+    --rgb:240,154,216;--rgb-d:201,95,176;
+    --ink:#a24f94;--soft:#d9a6cc;--line:#fce8f6;--tint:#fff7fc;--face:#8a5c80;--cheek:#f59ac8;
+    --lav:#9fd4f2;--lav-d:#5faedb;--e-bg:#e6f4fc;
+    --peach:#b7e0a8;--peach-d:#6fb25c;--k-bg:#edf8e8;
+    --abs:#b9a2ef;--abs-d:#8f72d6;
+  }
+  html[data-theme="pixel"] .title-card,html[data-theme="pixel"] .sum,html[data-theme="pixel"] .panel,
+  html[data-theme="pixel"] .prog,html[data-theme="pixel"] .holi{border:2px solid var(--blue);box-shadow:4px 4px 0 var(--blue-l)}
+  html[data-theme="pixel"] .dock .pill{border:2px solid var(--blue);box-shadow:3px 3px 0 var(--blue-l)}
+  html[data-theme="pixel"] .fl svg{image-rendering:pixelated}
+  /* พื้นหลังลายซิกแซกพิกเซล + กรอบหน้าต่างแบบเว็บเก่า (แถบชื่อ + ปุ่มเล็กๆ) */
+  html[data-theme="pixel"] body{
+    background-color:#fbe9f7;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cg fill='%23d3effa'%3E%3Crect x='0' y='8' width='4' height='4'/%3E%3Crect x='4' y='4' width='4' height='4'/%3E%3Crect x='8' y='8' width='4' height='4'/%3E%3Crect x='12' y='12' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:40px 40px;background-attachment:fixed;image-rendering:pixelated}
+  html[data-theme="pixel"] .title-card,html[data-theme="pixel"] .sum,html[data-theme="pixel"] .prog,
+  html[data-theme="pixel"] .holi{border-radius:8px}
+  html[data-theme="pixel"] .panel{position:relative;border-radius:8px;padding-top:44px;background:#fff}
+  html[data-theme="pixel"] .panel::before{
+    content:"attendance.exe";position:absolute;left:-2px;right:-2px;top:-2px;height:26px;
+    border-radius:8px 8px 0 0;border:2px solid var(--blue);border-bottom:2px solid var(--blue-d);
+    background:linear-gradient(90deg,var(--blue),var(--lav));color:#fff;
+    font:600 .72rem/22px 'Noto Sans Thai',monospace;letter-spacing:.04em;padding-left:10px;pointer-events:none}
+  html[data-theme="pixel"] .panel::after{
+    content:"";position:absolute;right:8px;top:6px;width:50px;height:12px;pointer-events:none;
+    background:
+      linear-gradient(#fff,#fff) 0 0/12px 12px no-repeat,
+      linear-gradient(#fff,#fff) 19px 0/12px 12px no-repeat,
+      linear-gradient(var(--blue-l),var(--blue-l)) 38px 0/12px 12px no-repeat;
+    filter:drop-shadow(1px 1px 0 var(--blue-d))}
   html[data-theme="persona"]{
     --sky1:#17171b;--sky2:#2a0a10;
     --blue:#e5202e;--blue-d:#b3121e;--blue-l:#f6c9ce;--text:#e5202e;
@@ -298,6 +332,46 @@
   html[data-theme="persona"] .title-card{transform:skewX(-3deg)}
   html[data-theme="persona"] .title-card>*{transform:skewX(3deg)}
   html[data-theme="persona"] .dock .pill{box-shadow:4px 4px 0 var(--blue)}
+
+  /* ---------- (เบต้า) ธีมครัวซองต์ / ธีมแอปเปิ้ล: เปลี่ยนทั้งกรอบการ์ด พื้นหลัง และไอคอนมุมการ์ด ---------- */
+  html[data-theme="croissant"]{
+    --sky1:#fff1d6;--sky2:#fff9ec;
+    --blue:#e8a94a;--blue-d:#b9741f;--blue-l:#fbe3b8;--text:#b9741f;
+    --rgb:232,169,74;--rgb-d:185,116,31;
+    --ink:#8a5a1c;--soft:#d9b684;--line:#faecd2;--tint:#fffaf0;--face:#8a6a3a;--cheek:#f5a58a;
+    --yellow:#8cc8e8;--yellow-d:#4f9cc7;--l-bg:#e6f3fb;--l-on:#1f5f86;
+    --peach:#9bd3a8;--peach-d:#5faa73;--k-bg:#e8f6ea;
+  }
+  html[data-theme="croissant"] .panel,html[data-theme="croissant"] .title-card{
+    position:relative;border-radius:28px;
+    box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--blue-l),0 10px 22px rgba(var(--rgb),.28);
+    outline:2px dashed var(--blue);outline-offset:-9px}
+  html[data-theme="croissant"] .sum,html[data-theme="croissant"] .prog,html[data-theme="croissant"] .holi{
+    box-shadow:0 0 0 2px var(--blue-l),0 6px 14px rgba(var(--rgb),.22)}
+  html[data-theme="croissant"] .panel::after{
+    content:"";position:absolute;right:16px;top:-20px;width:46px;height:36px;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 32%22%3E%3Cg fill=%22%23f0b45a%22 stroke=%22%23b9741f%22 stroke-width=%221.6%22%3E%3Cellipse cx=%225%22 cy=%2224%22 rx=%223.6%22 ry=%225%22 transform=%22rotate(60 5 24)%22/%3E%3Cellipse cx=%2235%22 cy=%2224%22 rx=%223.6%22 ry=%225%22 transform=%22rotate(-60 35 24)%22/%3E%3Cellipse cx=%2211.5%22 cy=%2218%22 rx=%225.5%22 ry=%228%22 transform=%22rotate(35 11.5 18)%22/%3E%3Cellipse cx=%2228.5%22 cy=%2218%22 rx=%225.5%22 ry=%228%22 transform=%22rotate(-35 28.5 18)%22/%3E%3Cellipse cx=%2220%22 cy=%2215%22 rx=%227%22 ry=%2210%22/%3E%3C/g%3E%3Cpath d=%22M14 8c-1 4-1 8 1 12M26 8c1 4 1 8-1 12%22 stroke=%22%23fff%22 stroke-width=%221.4%22 opacity=%22.7%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 0 rgba(185,116,31,.25))}
+
+  html[data-theme="apple"]{
+    --sky1:#ffe3e6;--sky2:#fff3f4;
+    --blue:#ee6f7f;--blue-d:#d0384f;--blue-l:#fbd0d6;--text:#d0384f;
+    --rgb:238,111,127;--rgb-d:208,56,79;
+    --ink:#a8323f;--soft:#e8a0a9;--line:#fde6e9;--tint:#fff7f8;--face:#8a4a52;--cheek:#f59aa8;
+    --peach:#9bd3a8;--peach-d:#5faa73;--k-bg:#e8f6ea;
+    --abs:#7fb2d9;--abs-d:#5f9bc9;
+  }
+  html[data-theme="apple"] body{
+    background-color:#fff7f7;
+    background-image:repeating-linear-gradient(0deg,rgba(238,111,127,.14) 0 26px,transparent 26px 52px),
+                     repeating-linear-gradient(90deg,rgba(238,111,127,.14) 0 26px,transparent 26px 52px);
+    background-attachment:fixed}
+  html[data-theme="apple"] .panel,html[data-theme="apple"] .title-card,html[data-theme="apple"] .sum,
+  html[data-theme="apple"] .prog,html[data-theme="apple"] .holi{border:2.5px solid var(--blue);box-shadow:0 5px 0 var(--blue-l)}
+  html[data-theme="apple"] .panel{position:relative;border-radius:30px}
+  html[data-theme="apple"] .panel::after{
+    content:"";position:absolute;right:18px;top:-22px;width:38px;height:38px;pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 11c-3-2.5-9-1.5-10 5-1 6.5 3 13 7 13 1.5 0 2-.8 3-.8s1.5.8 3 .8c4 0 8-6.500 7-13-1-6.500-7-7.500-10-5z%22 fill=%22%23ee6f7f%22 stroke=%22%23d0384f%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M16 11c0-3 1-5 3-6.500%22 stroke=%22%238a5a3a%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M19 6c2-2.500 5-2.500 7-1.500-1 2.500-4 3.500-7 1.500z%22 fill=%22%237fcf8a%22 stroke=%22%234aa35c%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M10 15c-1 2-1 4 0 6%22 stroke=%22%23fff%22 stroke-width=%221.8%22 opacity=%22.7%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+  html[data-theme="apple"] .dock .pill{border:2px solid var(--blue);box-shadow:0 3px 0 var(--blue-l)}
   .dock .pill{position:relative;width:min(230px,64vw)}
   .dock button.tbtn{background:none;padding:6px 16px;color:var(--blue);border-radius:999px;line-height:0}
   .dock button.tbtn.open{color:var(--blue-d)}
@@ -313,6 +387,7 @@
   /* ของลอยตามธีม: ซากุระ / ใบไม้ (ร่วง) · กระดูก / ดอกไม้ (ลอยผ่าน) */
   .fl{position:absolute;color:var(--blue);will-change:transform}
   .fl svg{display:block;width:var(--s);height:auto}
+  .fl img{display:block;width:var(--s);height:auto;image-rendering:pixelated}
   .fl.fall{top:0;animation:fall var(--d) linear infinite;animation-delay:var(--delay)}
   .fl.tumble{left:-30%;animation:tumble var(--d) linear infinite;animation-delay:var(--delay)}
   @keyframes fall{
@@ -388,7 +463,8 @@
   /* ---------- ธีมที่ตั้งเอง ---------- */
   .themepop{flex-direction:column;align-items:center;gap:10px;border-radius:26px;padding:10px 12px;max-width:94vw}
   .themepop.wide{width:300px}
-  .tp-row{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}
+  .themepop{width:max-content;max-width:92vw}
+  .tp-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:230px}
   .tp-row.tp-wrap{flex-wrap:wrap;align-items:center}
   .tp-label{font-size:.72rem;color:var(--soft);text-align:center;margin-bottom:-4px}
   .tp-custom{display:flex;flex-direction:column;gap:6px;align-items:center;padding-top:10px;
@@ -397,6 +473,15 @@
   .themepop button.cu{border-style:dashed;color:var(--cc,var(--blue))}
   .themepop button.tp-shape{color:var(--cc,var(--blue))}
   .themepop button.sw{width:28px;height:28px}
+  .tp-imgs{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+  .tp-imgs[hidden]{display:none}
+  .tp-thumbs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .tp-th{position:relative;width:44px;height:44px;border-radius:10px;background:var(--blue-l) center/contain no-repeat}
+  .themepop .tp-th button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;font-size:.6rem;line-height:1;
+    border-radius:50%;background:var(--blue-d);color:#fff;border:none;display:grid;place-items:center}
+  .themepop button.tp-add{width:auto;height:auto;border-radius:999px;padding:6px 14px;font-size:.8rem;line-height:1.4;
+    color:var(--blue-d);display:block}
+  .tp-note{font-size:.68rem;color:var(--soft);text-align:center;line-height:1.4}
   .tp-color{width:28px;height:28px;padding:0;border:2px solid var(--blue-l);border-radius:50%;
     background:none;cursor:pointer;overflow:hidden}
   .tp-color::-webkit-color-swatch-wrapper{padding:0}
@@ -556,8 +641,10 @@
         <textarea id="rpClass" readonly rows="16"></textarea>
         <div class="rep-actions"><button class="btn-main" data-copy="rpClass">คัดลอกสรุปการเข้าเรียน</button></div>
       </div>
-      <div class="slide"><div id="pgUnchecked"></div></div>
-      <div class="slide"><div id="pgChecked"></div></div>
+      <div class="slide"><div id="pgUnchecked"></div>
+        <div class="rep-actions"><button class="btn-main" data-receipt="un">บันทึกภาพ</button></div></div>
+      <div class="slide"><div id="pgChecked"></div>
+        <div class="rep-actions"><button class="btn-main" data-receipt="ck">บันทึกภาพ</button></div></div>
       <div class="slide">
         <div class="clsbox">เดือน <input type="month" id="statMonth"></div>
         <div id="pgStats"></div>
@@ -634,8 +721,17 @@ const SHAPES = {
   star:   '<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 2l3.9 9.6L30 13l-7.6 6.9L24.600 30 16 24.400 7.400 30l2.200-10.100L2 13l10.100-1.400z"/></svg>',
   leaf:   '<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C27 8 29 21 16 29 3 21 5 8 16 3z"/><path d="M16 9v17" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".7"/></svg>'
 };
+const pix = (rows, extra='') => {
+  let d=''; rows.forEach((r,y)=>{ for(let x=0;x<r.length;){ if(r[x]==='X'){ let w=1; while(r[x+w]==='X') w++; d+=`M${x} ${y}h${w}v1h-${w}z`; x+=w; } else x++; } });
+  return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges"><path fill="currentColor" d="${d}"/>${extra}</svg>`;
+};
+SHAPES.pixheart = pix(['.XX.XX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'],'<rect x="1" y="1" width="1" height="1" fill="#fff" opacity=".7"/>');
+SHAPES.pixstar  = pix(['...X...','...X...','..XXX..','XXXXXXX','.XXXXX.','.XX.XX.','.X...X.'],'<rect x="3" y="2" width="1" height="1" fill="#fff" opacity=".7"/>');
+SHAPES.croissant = '<svg viewBox="0 0 40 32"><g fill="currentColor"><ellipse cx="20" cy="15" rx="7" ry="10"/><ellipse cx="11.5" cy="18" rx="5.5" ry="8" transform="rotate(35 11.5 18)"/><ellipse cx="28.5" cy="18" rx="5.5" ry="8" transform="rotate(-35 28.5 18)"/><ellipse cx="5" cy="24" rx="3.6" ry="5" transform="rotate(60 5 24)"/><ellipse cx="35" cy="24" rx="3.6" ry="5" transform="rotate(-60 35 24)"/></g><path d="M14 8c-1 4-1 8 1 12M26 8c1 4 1 8-1 12" stroke="#fff" stroke-width="1.3" opacity=".6" fill="none" stroke-linecap="round"/></svg>';
+SHAPES.apple = '<svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 10c-3-2.500-9-1.500-10 5-1 6.500 3 13 7 13 1.500 0 2-.8 3-.8s1.500.8 3 .8c4 0 8-6.500 7-13-1-6.500-7-7.500-10-5z"/><path d="M16 10c0-3 1-5 3-6.500" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19.500 5.500c2-2.500 5-2.500 7-1.500-1 2.500-4 3.500-7 1.500z" fill="#fff" opacity=".65"/></svg>';
+SHAPES.image    = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="4"/><circle cx="12" cy="13" r="2.4"/><path d="M5 23l7-6 5 4 4-3 6 5"/></svg>';
 const BRUSH = '<svg class="brush" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M27 5 17.5 14.5"/><path d="M14.5 13.5 18.5 17.5 16.5 20.5C14.6 23.400 11.700 25 8 25.500 5.700 25.800 4.300 25.300 3.500 24.800 5 24.200 6 23 6.200 21.200 6.600 17.300 10 13.500 14.500 13.500z"/></svg>';
-const SHAPE_NAMES = {cloud:'ก้อนเมฆ', bone:'กระดูก', sakura:'ซากุระ', flower:'ดอกไม้', leaf:'ใบไม้', star:'ดาว'};
+const SHAPE_NAMES = {cloud:'ก้อนเมฆ', bone:'กระดูก', sakura:'ซากุระ', flower:'ดอกไม้', leaf:'ใบไม้', star:'ดาว', pixheart:'หัวใจพิกเซล', pixstar:'ดาวพิกเซล', image:'ภาพของฉัน', croissant:'ครัวซองต์', apple:'แอปเปิ้ล'};
 /* ธีมสำเร็จรูป: รูปทรง, สีไอคอนในปุ่มเลือก, ชื่อธีม */
 const THEME_META = {
   blue:   ['cloud',  '#8cc8e8', 'ธีมก้อนเมฆ'],
@@ -643,7 +739,10 @@ const THEME_META = {
   pink:   ['sakura', '#f4a8c0', 'ธีมซากุระ'],
   purple: ['flower', '#b9a2ef', 'ธีมดอกไม้'],
   green:  ['leaf',   '#9bd3a8', 'ธีมใบไม้'],
-  persona:['star',   '#e5202e', 'ธีมแดง-ดำ (สไตล์ P5)']
+  pixel:  ['pixheart','#f09ad8', 'ธีมพิกเซลหวาน'],
+  persona:['star',   '#e5202e', 'ธีมแดง-ดำ (สไตล์ P5)'],
+  croissant:['croissant','#e8a94a','ธีมครัวซองต์ (เบต้า)'],
+  apple:  ['apple',  '#ee6f7f', 'ธีมแอปเปิ้ล (เบต้า)']
 };
 /* จำนวน / ขนาด / แบบการเคลื่อนไหวของของลอยแต่ละรูปทรง (เมฆใช้แบบมีหน้าตา) */
 const FLOAT = {
@@ -651,7 +750,12 @@ const FLOAT = {
   sakura: {n:16, size:[14,26], mode:'fall'},
   flower: {n:11, size:[18,32], mode:'tumble'},
   leaf:   {n:12, size:[18,30], mode:'fall'},
-  star:   {n:12, size:[16,34], mode:'tumble'}
+  star:   {n:12, size:[16,34], mode:'tumble'},
+  pixheart:{n:14, size:[16,30], mode:'tumble'},
+  pixstar:{n:12, size:[14,26], mode:'tumble'},
+  croissant:{n:8, size:[34,54], mode:'tumble'},
+  apple:  {n:11, size:[22,38], mode:'fall'},
+  image:  {n:0,  size:[70,120], mode:'tumble'}
 };
 const SWATCHES = ['#8cc8e8','#a5b4f0','#b9a2ef','#e9a3d6','#f4a8c0','#e88c8c','#f5b58a','#efc94c','#b5d96a','#9bd3a8','#7fd6cf','#c8a98a'];
 
@@ -660,7 +764,10 @@ let custom = store.get('custom-theme-v1',{shape:'cloud',color:'#f4a8c0'});
 if(!custom || !SHAPES[custom.shape] || !/^#[0-9a-f]{6}$/i.test(custom.color||'')) custom={shape:'cloud',color:'#f4a8c0'};
 if(!THEME_META[theme] && theme!=='custom') theme='blue';
 let zebra = store.get('zebra-v1',false)===true;
-const curShape = () => theme==='custom' ? custom.shape : THEME_META[theme][0];
+let myImgs = store.get('my-images-v1',[]); if(!Array.isArray(myImgs)) myImgs=[];
+myImgs = myImgs.filter(u=>typeof u==='string' && u.startsWith('data:image/'));
+const MAX_IMGS = 6;
+const curShape = () => theme==='custom' ? (custom.shape==='image' && !myImgs.length ? 'cloud' : custom.shape) : THEME_META[theme][0];
 
 /* ---- สร้างชุดสีทั้งเว็บจากสีเดียว (ธีมที่ตั้งเอง) ---- */
 function hexToHsl(hex){
@@ -731,17 +838,19 @@ function buildSky(){
     }
     return;
   }
-  const cfg = FLOAT[skyShape], shape = SHAPES[skyShape];
-  for(let i=0;i<cfg.n;i++){
+  const cfg = FLOAT[skyShape], isImg = skyShape==='image';
+  const count = isImg ? Math.min(14, Math.max(6, myImgs.length*3)) : cfg.n;
+  for(let i=0;i<count;i++){
     const c = document.createElement('div');
     c.className = 'fl ' + cfg.mode;
-    c.innerHTML = shape;
+    if(isImg){ const im=document.createElement('img'); im.alt=''; im.src=myImgs[i%myImgs.length]; c.appendChild(im); }
+    else c.innerHTML = (skyShape==='pixheart' && i%3===2) ? SHAPES.pixstar : SHAPES[skyShape];
     c.style.setProperty('--s', (cfg.size[0] + Math.random()*(cfg.size[1]-cfg.size[0]))+'px');
     c.style.setProperty('--d', (cfg.mode==='fall' ? 14+Math.random()*14 : 50+Math.random()*40)+'s');
     c.style.setProperty('--delay', (-Math.random()*60)+'s');
     if(cfg.mode==='fall') c.style.left = (Math.random()*100)+'%';
     else c.style.top = (3 + Math.random()*88)+'%';
-    c.style.opacity = .5 + Math.random()*.4;
+    c.style.opacity = isImg ? .4 + Math.random()*.25 : .5 + Math.random()*.4;
     c.style.color = Math.random()<.35 ? 'var(--blue-d)' : 'var(--blue)';
     sky.appendChild(c);
   }
@@ -935,6 +1044,7 @@ function buildReports(){
   if(!data || (dInfo.off && !hasTicks(data))){
     const msg = dInfo.off ? `${dInfo.reason} · วันหยุด ไม่มีการเช็คชื่อ` : 'ไม่มีข้อมูลการเช็คชื่อของวันที่เลือก';
     setReport('rpAssembly',msg); setReport('rpClass',msg);
+    snapUn=snapCk=null;
     document.getElementById('pgUnchecked').innerHTML=document.getElementById('pgChecked').innerHTML=`<div class="snap"><p class="snap-ok">${msg}</p></div>`;
     return;
   }
@@ -1024,6 +1134,7 @@ function buildStats(){
 }
 
 /* ---- หน้า "ยังไม่ได้เช็ค" และ "เช็คแล้ว" (ไว้แคปหน้าจอส่งเพื่อน) ---- */
+let snapUn=null, snapCk=null;
 function buildSnaps(cls, dateLine, data){
   const head = (icon,title,extra)=>
     `<div class="snap-h"><b>${icon} ${title}</b><small>${dateLine}${cls?' · '+esc(cls):''}</small>${extra||''}</div>`;
@@ -1035,21 +1146,99 @@ function buildSnaps(cls, dateLine, data){
     `<div class="snap">${head('⏳','ยังไม่ได้เช็ค', un.length?`<span class="snap-n">เหลือ ${un.length} คน</span>`:'')}
      ${un.length?names(un):'<p class="snap-ok">เช็คครบทุกคนแล้ว 🎉</p>'}</div>`;
 
+  snapUn={title:'ยังไม่ได้เช็ค', cls, dateLine, groups:un.length?[{name:'',items:un.map(s=>s.name)}]:[], total:un.length, empty:'เช็คครบทุกคนแล้ว'};
+
   // เช็คแล้ว: ลา / ขออนุญาตเข้าสาย / ติดภารกิจ
   const groups=[['ลา','l','y'],['ขออนุญาตเข้าสาย','e','v'],['ติดภารกิจ (รด./นักกีฬา)','k','o']];
-  let html='';
+  let html=''; const ckG=[];
   groups.forEach(([title,k,c])=>{
     const arr=students.filter(s=>data[s.id]===k);
     if(!arr.length) return;
+    ckG.push({name:title,count:arr.length,items:arr.map(s=>s.name+(k==='k'&&s.tag?' ('+TAG_NAME[s.tag]+')':'')+(k==='l'&&data['h'+s.id]?' (เฉพาะช่วงเช้า)':''))});
     html+=`<div class="grp ${c}"><h4>${title}<span>${arr.length} คน</span></h4>${
       names(arr,s=>esc(s.name)
         +(k==='k'&&s.tag?` <span class="tag ${s.tag}">${TAG_NAME[s.tag]}</span>`:'')
         +(k==='l'&&data['h'+s.id]?' <em>(เฉพาะช่วงเช้า)</em>':''))
     }</div>`;
   });
+  snapCk={title:'เช็คแล้ว (ลา / ขอเข้าสาย / ติดภารกิจ)', short:'เช็คแล้ว', cls, dateLine, groups:ckG, total:ckG.reduce((n,g)=>n+g.count,0), empty:'ยังไม่มีใครลา / ขอเข้าสาย / ติดภารกิจ'};
   document.getElementById('pgChecked').innerHTML =
     `<div class="snap">${head('✅','เช็คแล้ว')}${html||'<p class="snap-ok">ยังไม่มีใครลา / ขอเข้าสาย / ติดภารกิจ</p>'}</div>`;
 }
+
+/* ====== บันทึกภาพ (วาดด้วย canvas ไม่ต้องแคปหน้าจอ) ====== */
+async function receiptBlob(sn){
+  try{ await document.fonts.load('600 18px "Noto Sans Thai"'); await document.fonts.load('400 16px "Noto Sans Thai"'); }catch(e){}
+  const cs=getComputedStyle(document.documentElement), col=n=>cs.getPropertyValue(n).trim()||'#888';
+  const F='"Noto Sans Thai",sans-serif', W=520, PAD=36, LH=32, S=2, M=26, ZZ=12;
+  const rows=[];
+  sn.groups.forEach(g=>{
+    if(g.name) rows.push({t:'h',l:g.name,r:(g.count!=null?g.count:g.items.length)+' คน'});
+    g.items.forEach((x,i)=>rows.push({t:'i',l:String(i+1).padStart(2,'0')+'   '+x}));
+    rows.push({t:'sp'});
+  });
+  if(!rows.length) rows.push({t:'c',l:sn.empty});
+  const rowsH=rows.reduce((h,r)=>h+(r.t==='sp'?10:r.t==='h'?LH+6:LH),0);
+  const headH=170, totalH=70, footH=130, H=M*2+ZZ*2+headH+rowsH+totalH+footH;
+  const cv=document.createElement('canvas'); cv.width=(W+M*2)*S; cv.height=H*S;
+  const c=cv.getContext('2d'); c.scale(S,S);
+  c.fillStyle=col('--sky1'); c.fillRect(0,0,W+M*2,H);
+  // กระดาษมีขอบหยัก
+  const x0=M,x1=M+W,y0=M,y1=H-M;
+  c.save(); c.shadowColor='rgba(0,0,0,.14)'; c.shadowBlur=14; c.shadowOffsetY=4; c.fillStyle='#fff';
+  c.beginPath(); c.moveTo(x0,y0+ZZ);
+  const n=Math.round(W/ZZ), dx=W/n;
+  for(let i=0;i<n;i++){ c.lineTo(x0+dx*(i+.5),y0); c.lineTo(x0+dx*(i+1),y0+ZZ); }
+  c.lineTo(x1,y1-ZZ);
+  for(let i=n;i>0;i--){ c.lineTo(x0+dx*(i-.5),y1); c.lineTo(x0+dx*(i-1),y1-ZZ); }
+  c.closePath(); c.fill(); c.restore();
+
+  const ink=col('--ink'), acc=col('--blue-d'), soft=col('--soft'), cx=x0+W/2;
+  let y=y0+ZZ+34;
+  c.textAlign='center'; c.textBaseline='alphabetic';
+  c.fillStyle=soft; c.font=`400 14px ${F}`; c.fillText('· · · ใบเสร็จการเช็คชื่อ · · ·',cx,y); y+=36;
+  c.fillStyle=acc; c.font=`600 25px ${F}`; c.fillText(sn.title,cx,y); y+=30;
+  c.fillStyle=ink; c.font=`400 15px ${F}`;
+  c.fillText((sn.cls?sn.cls+'  ·  ':'')+sn.dateLine,cx,y); y+=24;
+  const d=new Date(); c.fillStyle=soft; c.font=`400 13px ${F}`;
+  c.fillText('พิมพ์เมื่อ '+pad(d.getHours())+':'+pad(d.getMinutes())+' น.',cx,y); y+=22;
+  const dash=yy=>{ c.save(); c.strokeStyle=soft; c.lineWidth=1.4; c.setLineDash([5,5]); c.beginPath(); c.moveTo(x0+PAD,yy); c.lineTo(x1-PAD,yy); c.stroke(); c.restore(); };
+  dash(y); y+=LH-6;
+  const fit=(t,max)=>{ if(c.measureText(t).width<=max) return t; while(t.length>1 && c.measureText(t+'…').width>max) t=t.slice(0,-1); return t+'…'; };
+  rows.forEach(r=>{
+    if(r.t==='sp'){ y+=10; return; }
+    if(r.t==='c'){ c.textAlign='center'; c.fillStyle=acc; c.font=`500 17px ${F}`; c.fillText(r.l,cx,y); y+=LH; return; }
+    if(r.t==='h'){
+      c.textAlign='left'; c.fillStyle=acc; c.font=`600 17px ${F}`; c.fillText(r.l,x0+PAD,y);
+      c.textAlign='right'; c.fillText(r.r,x1-PAD,y); y+=LH+6; return;
+    }
+    c.textAlign='left'; c.fillStyle=ink; c.font=`400 17px ${F}`; c.fillText(fit(r.l,W-PAD*2),x0+PAD,y); y+=LH;
+  });
+  dash(y-LH+14); y+=14;
+  c.textAlign='left'; c.fillStyle=ink; c.font=`600 19px ${F}`; c.fillText('รวม',x0+PAD,y+8);
+  c.textAlign='right'; c.fillStyle=acc; c.font=`600 22px ${F}`; c.fillText(sn.total+' คน',x1-PAD,y+8); y+=40;
+  dash(y); y+=34;
+  // บาร์โค้ดจำลองจากวันที่ (ลายตกแต่งเฉยๆ)
+  let h=7; for(const ch of sn.dateLine+sn.title) h=(h*31+ch.charCodeAt(0))%100003;
+  c.fillStyle=ink; let bx=x0+PAD+30; const bEnd=x1-PAD-30;
+  while(bx<bEnd){ h=(h*1103515245+12345)%2147483648; const w=1+(h>>8)%3; c.fillRect(bx,y,w,34); bx+=w+1+(h>>4)%3; }
+  y+=58; c.textAlign='center'; c.fillStyle=soft; c.font=`400 14px ${F}`; c.fillText('ขอบคุณที่ช่วยเช็คชื่อนะ ♡',cx,y);
+  return new Promise(res=>cv.toBlob(res,'image/png'));
+}
+document.querySelectorAll('[data-receipt]').forEach(b=>b.addEventListener('click',async()=>{
+  const sn=b.dataset.receipt==='un'?snapUn:snapCk;
+  if(!sn){ say('ไม่มีข้อมูลของวันที่เลือก'); return; }
+  say('กำลังสร้างรูป…');
+  try{
+    const blob=await receiptBlob(sn);
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='receipt-'+(b.dataset.receipt==='un'?'unchecked':'checked')+'-'+viewKey+'.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    say('บันทึกภาพแล้ว (ดูในโฟลเดอร์ดาวน์โหลด)');
+  }catch(err){ say('สร้างรูปไม่สำเร็จ ลองใหม่อีกครั้ง'); }
+}));
 
 /* ====== สไลด์เลื่อนซ้าย-ขวา ====== */
 const slider=document.getElementById('slider');
@@ -1186,6 +1375,12 @@ themePop.innerHTML =
      <div class="tp-label">รูปทรงที่ลอย</div>
      <div class="tp-row">${Object.keys(SHAPES).map(k=>
         `<button type="button" class="tp-shape" data-shape="${k}" aria-label="${SHAPE_NAMES[k]}">${SHAPES[k]}</button>`).join('')}</div>
+     <div class="tp-imgs" id="tpImgs" hidden>
+       <div class="tp-thumbs" id="tpThumbs"></div>
+       <button type="button" class="tp-add" id="tpAddImg">+ เลือกภาพ</button>
+       <input type="file" id="tpFile" accept="image/*" multiple hidden>
+       <p class="tp-note">ภาพอยู่แค่ในเครื่องนี้ (สูงสุด ${MAX_IMGS} ภาพ) · PNG พื้นหลังโปร่งใสจะสวยที่สุด</p>
+     </div>
      <div class="tp-label">สี</div>
      <div class="tp-row tp-wrap">${SWATCHES.map(c=>
         `<button type="button" class="sw" data-color="${c}" aria-label="สี ${c}" style="background:${c}"></button>`).join('')}
@@ -1199,6 +1394,9 @@ function syncThemeUI(){
   themePop.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('on', b.dataset.color.toLowerCase()===custom.color.toLowerCase()));
   if(tpColor.value!==custom.color) tpColor.value=custom.color;
   tpZebra.checked=zebra;
+  document.getElementById('tpImgs').hidden = !(theme==='custom' && custom.shape==='image');
+  document.getElementById('tpThumbs').innerHTML = myImgs.map((u,i)=>
+    `<div class="tp-th" style="background-image:url(${u})"><button type="button" data-delimg="${i}" aria-label="ลบภาพ">✕</button></div>`).join('');
   const open = theme==='custom';
   document.getElementById('tpCustom').hidden=!open;
   themePop.classList.toggle('wide',open);
@@ -1212,9 +1410,40 @@ document.addEventListener('click',e=>{ if(!themePop.hidden && !themePop.contains
 themePop.addEventListener('click',e=>{
   e.stopPropagation();
   const p=e.target.closest('[data-pick]'), s=e.target.closest('[data-shape]'), c=e.target.closest('[data-color]');
+  const di=e.target.closest('[data-delimg]');
+  if(di){ myImgs.splice(Number(di.dataset.delimg),1); store.set('my-images-v1',myImgs); skyShape=''; applyTheme(); return; }
+  if(e.target.closest('#tpAddImg')){ document.getElementById('tpFile').click(); return; }
   if(p){ theme=p.dataset.pick; applyTheme(); if(theme!=='custom') closePop(); }
-  else if(s){ custom.shape=s.dataset.shape; theme='custom'; applyTheme(); }
+  else if(s){ custom.shape=s.dataset.shape; theme='custom'; applyTheme(); if(custom.shape==='image' && !myImgs.length) document.getElementById('tpFile').click(); }
   else if(c){ custom.color=c.dataset.color; theme='custom'; applyTheme(); }
+});
+function fileToSmall(file){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(file), im=new Image();
+    im.onload=()=>{
+      const k=Math.min(1,320/Math.max(im.width,im.height)), c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+      const g=c.getContext('2d'); g.imageSmoothingEnabled=k<1; g.drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u); res(c.toDataURL('image/png'));
+    };
+    im.onerror=()=>{ URL.revokeObjectURL(u); rej(); };
+    im.src=u;
+  });
+}
+document.getElementById('tpFile').addEventListener('change',async e=>{
+  const files=[...e.target.files]; e.target.value='';
+  let added=0, full=false;
+  for(const f of files){
+    if(myImgs.length>=MAX_IMGS){ full=true; break; }
+    try{
+      const u=await fileToSmall(f);
+      myImgs.push(u); store.set('my-images-v1',myImgs);
+      if(store.get('my-images-v1',[]).length!==myImgs.length){ myImgs.pop(); say('พื้นที่เก็บในเครื่องเต็ม'); break; }
+      added++;
+    }catch(err){ say('เปิดไฟล์ภาพนี้ไม่ได้'); }
+  }
+  if(full) say('ใส่ได้สูงสุด '+MAX_IMGS+' ภาพ');
+  if(added){ custom.shape='image'; theme='custom'; skyShape=''; applyTheme(); say('เพิ่มภาพแล้ว'); }
 });
 tpZebra.addEventListener('change',()=>{ zebra=tpZebra.checked; store.set('zebra-v1',zebra); applyTheme(); });
 tpColor.addEventListener('input',e=>{ custom.color=e.target.value; theme='custom'; applyTheme(); });
